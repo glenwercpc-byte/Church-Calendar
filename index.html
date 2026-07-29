@@ -532,6 +532,13 @@
 
     // "저장하기": 현재 편집 중인 날짜까지 포함해 전체를 서버에 1회 동기화
     function confirmAction() {
+        const pwd = prompt("저장 암호를 입력하세요:");
+        if (pwd === null) return; // 취소
+        if (pwd !== "1424") {
+            alert("암호가 올바르지 않습니다.");
+            return;
+        }
+
         const dateStr = applyCurrentEditorToData();
         if (dateStr) pendingDates.add(dateStr);
 
